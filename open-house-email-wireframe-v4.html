@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open House - Taste V4 Dark Editorial</title>
+  <style>
+    :root {
+      --zinc-50: #FAFAFA;
+      --zinc-400: #A1A1AA;
+      --zinc-500: #71717A;
+      --zinc-800: #27272A;
+      --zinc-900: #18181B;
+      --zinc-950: #09090B;
+      --accent: #E1CEC7; 
+      
+      --font-serif: 'Playfair Display', 'Instrument Serif', 'Times New Roman', Times, serif;
+      --font-sans: 'Geist', 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    body {
+      margin: 0; padding: 0; background-color: var(--zinc-950);
+      font-family: var(--font-sans); color: var(--zinc-50);
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+    }
+
+    .email-wrapper { width: 100%; background-color: var(--zinc-950); padding: 0; }
+    .email-container {
+      max-width: 600px; margin: 0 auto; background-color: var(--zinc-950);
+      border-left: 1px solid var(--zinc-900); border-right: 1px solid var(--zinc-900);
+    }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 32px; border-bottom: 1px solid var(--zinc-900);
+    }
+    .brand { font-family: var(--font-serif); font-style: italic; font-size: 24px; color: var(--zinc-50); }
+    .issue-num { font-family: var(--font-mono); font-size: 11px; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .hero-image {
+      width: 100%; height: 480px; background-color: var(--zinc-900);
+      background-image: url('images/hero_exterior_1777420937124.png');
+      background-size: cover; background-position: center; display: block;
+    }
+
+    .headline-section { padding: 48px 32px; text-align: center; border-bottom: 1px solid var(--zinc-900); }
+    .headline-tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 24px; display: block; }
+    .headline-section h1 { font-family: var(--font-serif); font-size: 52px; font-weight: 400; line-height: 1.1; margin: 0; color: var(--zinc-50); }
+
+    .blueprint-metrics { width: 100%; border-collapse: collapse; }
+    .blueprint-metrics td {
+      width: 50%; padding: 32px 24px; border-bottom: 1px solid var(--zinc-900);
+      border-right: 1px solid var(--zinc-900); text-align: left; vertical-align: top;
+    }
+    .blueprint-metrics td:last-child { border-right: none; }
+    .metric-value { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--zinc-50); margin-bottom: 8px; line-height: 1.4; }
+    .metric-label { display: block; font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; }
+    .blueprint-link { font-family: var(--font-mono); font-size: 11px; color: var(--zinc-400); text-decoration: underline; text-underline-offset: 4px; text-transform: uppercase; }
+
+    .editorial-copy { padding: 48px 32px; border-bottom: 1px solid var(--zinc-900); }
+    .editorial-copy p { font-size: 17px; line-height: 1.8; color: var(--zinc-400); margin: 0 0 24px 0; }
+    .editorial-copy ul { margin: 0 0 32px 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 13px; color: var(--zinc-400); }
+    .editorial-copy li { margin-bottom: 12px; padding-left: 16px; position: relative; }
+    .editorial-copy li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+    
+    .cta-container { text-align: center; }
+    .cta-btn {
+      display: inline-block; background-color: var(--zinc-50); color: var(--zinc-950);
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 16px 40px; text-decoration: none; border: 1px solid var(--zinc-50); transition: 0.2s;
+    }
+    .cta-btn:hover { background-color: transparent; color: var(--zinc-50); }
+
+    .footer { padding: 48px 32px; text-align: center; }
+    .agent-avatar {
+      width: 64px; height: 64px; background-image: url('images/agent_headshot_1777421001726.png');
+      background-size: cover; background-position: center; margin: 0 auto 24px auto; filter: grayscale(100%);
+    }
+    .agent-name { font-family: var(--font-serif); font-size: 20px; color: var(--zinc-50); margin: 0 0 4px 0; }
+    .agent-title { font-family: var(--font-mono); font-size: 10px; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; margin: 0; }
+
+    .legal-footer { text-align: center; padding: 48px 32px; font-family: var(--font-mono); font-size: 10px; color: var(--zinc-500); line-height: 1.6; text-transform: uppercase; letter-spacing: 0.05em; }
+    .legal-footer a { color: var(--zinc-500); text-decoration: underline; }
+
+    @media only screen and (max-width: 600px) {
+      .email-container { border-left: none; border-right: none; }
+      .headline-section h1 { font-size: 40px; }
+      .blueprint-metrics td { display: block; width: 100%; border-right: none !important; border-bottom: 1px solid var(--zinc-900); padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-wrapper">
+    <div class="email-container">
+      <div class="header">
+        <div class="brand">Lumina.</div>
+        <div class="issue-num">Vol. 05 — Open House</div>
+      </div>
+      <div class="hero-image"></div>
+      <div class="headline-section">
+        <span class="headline-tag">Exclusive Tour</span>
+        <h1>The Sunset Pavilion</h1>
+      </div>
+      <table class="blueprint-metrics" role="presentation">
+        <tr>
+          <td>
+            <span class="metric-label" style="margin-bottom: 6px;">Schedule</span>
+            <span class="metric-value">Thursday, Nov 12<br>11:30 AM — 1:00 PM</span>
+            <a href="#" class="blueprint-link">+ Add to Calendar</a>
+          </td>
+          <td>
+            <span class="metric-label" style="margin-bottom: 6px;">Location</span>
+            <span class="metric-value">1422 Crestview Lane,<br>Studio City, CA 91604</span>
+            <a href="#" class="blueprint-link">View on Map</a>
+          </td>
+        </tr>
+      </table>
+      <div class="editorial-copy">
+        <p>Experience a masterclass in modern architectural design. You are exclusively invited to tour this stunning newly-constructed estate offering unparalleled luxury, panoramic city views, and seamless indoor-outdoor living.</p>
+        <ul>
+          <li>Turnkey Ready: Fully renovated with modern upgrades.</li>
+          <li>Entertainer's Dream: Sweeping lakeside terrace.</li>
+          <li>Prime Location: Minutes from top transit hubs.</li>
+        </ul>
+        <div class="cta-container">
+          <a href="#" class="cta-btn">RSVP & Get Directions</a>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="agent-avatar"></div>
+        <p class="agent-name">Sarah Jenkins</p>
+        <p class="agent-title">Managing Director</p>
+      </div>
+    </div>
+    <div class="legal-footer">
+      <p>This email was sent to you because you are subscribed to the Lumina Private Listing Network.<br>
+      Lumina Real Estate • 1000 Luxury Way, Suite 400, Beverly Hills, CA 90210</p>
+      <p><a href="{{unsubscribe_url}}">Update Preferences</a> • <a href="{{unsubscribe_url}}">Unsubscribe</a></p>
+    </div>
+  </div>
+</body>
+</html>

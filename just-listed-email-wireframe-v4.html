@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Listed - Taste V4 Dark Editorial</title>
+  <style>
+    :root {
+      --zinc-50: #FAFAFA;
+      --zinc-400: #A1A1AA;
+      --zinc-500: #71717A;
+      --zinc-800: #27272A;
+      --zinc-900: #18181B;
+      --zinc-950: #09090B;
+      --accent: #E1CEC7; /* Muted Rose/Copper */
+      
+      --font-serif: 'Playfair Display', 'Instrument Serif', 'Times New Roman', Times, serif;
+      --font-sans: 'Geist', 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--zinc-950);
+      font-family: var(--font-sans);
+      color: var(--zinc-50);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .email-wrapper {
+      width: 100%;
+      background-color: var(--zinc-950);
+      padding: 0;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--zinc-950);
+      border-left: 1px solid var(--zinc-900);
+      border-right: 1px solid var(--zinc-900);
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--zinc-900);
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      color: var(--zinc-50);
+      letter-spacing: 0.02em;
+    }
+    .issue-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* FULL BLEED HERO */
+    .hero-image {
+      width: 100%;
+      height: 480px;
+      background-color: var(--zinc-900);
+      background-image: url('images/hero_exterior_1777420937124.png');
+      background-size: cover;
+      background-position: center;
+      display: block;
+    }
+
+    /* EDITORIAL HEADLINE */
+    .headline-section {
+      padding: 48px 32px;
+      text-align: center;
+      border-bottom: 1px solid var(--zinc-900);
+    }
+    .headline-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .headline-section h1 {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--zinc-50);
+    }
+
+    /* BLUEPRINT METRICS */
+    .blueprint-metrics {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .blueprint-metrics td {
+      width: 25%;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--zinc-900);
+      border-right: 1px solid var(--zinc-900);
+      text-align: center;
+    }
+    .blueprint-metrics td:last-child {
+      border-right: none;
+    }
+    .metric-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--zinc-50);
+      margin-bottom: 6px;
+    }
+    .metric-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* EDITORIAL COPY */
+    .editorial-copy {
+      padding: 48px 32px;
+      border-bottom: 1px solid var(--zinc-900);
+    }
+    .editorial-copy p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--zinc-400);
+      margin: 0 0 32px 0;
+      text-align: justify;
+    }
+    
+    .cta-container {
+      text-align: center;
+    }
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--zinc-50);
+      color: var(--zinc-950);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 16px 40px;
+      text-decoration: none;
+      border: 1px solid var(--zinc-50);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .cta-btn:hover {
+      background-color: transparent;
+      color: var(--zinc-50);
+    }
+
+    /* ZERO-GAP GALLERY */
+    .film-strip {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--zinc-900);
+    }
+    .film-img {
+      width: 50%;
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--zinc-900);
+      box-sizing: border-box;
+      border-right: 1px solid var(--zinc-900);
+      border-bottom: 1px solid var(--zinc-900);
+    }
+    .film-img:nth-child(even) {
+      border-right: none;
+    }
+    .film-img:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .agent-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 0; /* Brutalist sharp edge */
+      background-image: url('images/agent_headshot_1777421001726.png');
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto 24px auto;
+      filter: grayscale(100%);
+    }
+    .agent-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--zinc-50);
+      margin: 0 0 4px 0;
+    }
+    .agent-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+
+    @media only screen and (max-width: 600px) {
+      .email-container { border-left: none; border-right: none; }
+      .headline-section h1 { font-size: 40px; }
+      .blueprint-metrics td { padding: 16px 8px; }
+      .metric-value { font-size: 15px; }
+    }
+
+    /* LEGAL FOOTER */
+    .legal-footer {
+      text-align: center;
+      padding: 48px 32px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--zinc-500);
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .legal-footer p { margin: 0 0 12px 0; }
+    .legal-footer a { color: var(--zinc-500); text-decoration: underline; }
+    .legal-footer a:hover { color: var(--zinc-50); }
+  </style>
+</head>
+<body>
+
+  <div class="email-wrapper">
+    <div class="email-container">
+      
+      <!-- HEADER -->
+      <div class="header">
+        <div class="brand">Lumina.</div>
+        <div class="issue-num">Vol. 04 — Private Listing</div>
+      </div>
+
+      <!-- FULL BLEED HERO -->
+      <div class="hero-image"></div>
+
+      <!-- HEADLINE -->
+      <div class="headline-section">
+        <span class="headline-tag">New Acquisition</span>
+        <h1>The Sunset Pavilion</h1>
+      </div>
+
+      <!-- BLUEPRINT METRICS -->
+      <table class="blueprint-metrics" role="presentation">
+        <tr>
+          <td>
+            <span class="metric-value">6</span>
+            <span class="metric-label">Beds</span>
+          </td>
+          <td>
+            <span class="metric-value">7.5</span>
+            <span class="metric-label">Baths</span>
+          </td>
+          <td>
+            <span class="metric-value">7,200</span>
+            <span class="metric-label">SqFt</span>
+          </td>
+          <td>
+            <span class="metric-value">$8.95M</span>
+            <span class="metric-label">Price</span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- EDITORIAL COPY -->
+      <div class="editorial-copy">
+        <p>A masterclass in modern architectural design. This stunning newly-constructed estate offers unparalleled luxury, panoramic city views, and seamless indoor-outdoor living in one of the world's most coveted zip codes. Imported Italian marble waterfall islands intersect with custom dark oak cabinetry, while massive automated Fleetwood doors disappear to reveal the ultimate twilight lounging experience.</p>
+        
+        <div class="cta-container">
+          <a href="#" class="cta-btn">View Full Dossier</a>
+        </div>
+      </div>
+
+      <!-- ZERO-GAP GALLERY -->
+      <div class="film-strip">
+        <div class="film-img" style="background-image: url('images/gallery_kitchen_1777420953468.png'); filter: grayscale(20%);"></div>
+        <div class="film-img" style="background-image: url('images/gallery_living_1777420971252.png'); filter: grayscale(20%);"></div>
+        <div class="film-img" style="background-image: url('images/gallery_yard_1777420987224.png'); filter: grayscale(20%);"></div>
+        <div class="film-img" style="background-image: url('images/hero_exterior_1777420937124.png'); filter: grayscale(20%);"></div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="agent-avatar"></div>
+        <p class="agent-name">Sarah Jenkins</p>
+        <p class="agent-title">Managing Director</p>
+      </div>
+
+    </div>
+
+    <!-- LEGAL FOOTER -->
+    <div class="legal-footer">
+      <p>This email was sent to you because you are subscribed to the Lumina Private Listing Network.<br>
+      Lumina Real Estate • 1000 Luxury Way, Suite 400, Beverly Hills, CA 90210</p>
+      <p><a href="{{unsubscribe_url}}">Update Preferences</a> • <a href="{{unsubscribe_url}}">Unsubscribe</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

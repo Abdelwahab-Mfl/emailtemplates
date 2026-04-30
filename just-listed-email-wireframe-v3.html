@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Listed - Taste V3</title>
+  <style>
+    :root {
+      --zinc-50: #FAFAFA;
+      --zinc-100: #F4F4F5;
+      --zinc-200: #E4E4E7;
+      --zinc-500: #71717A;
+      --zinc-900: #18181B;
+      --zinc-950: #09090B;
+      --emerald: #10B981;
+      --emerald-soft: #D1FAE5;
+      
+      --font-stack: 'Geist', 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--zinc-50);
+      font-family: var(--font-stack);
+      color: var(--zinc-950);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .email-wrapper {
+      width: 100%;
+      background-color: var(--zinc-50);
+      padding: 40px 0;
+    }
+
+    .email-container {
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      /* "Liquid Glass" hint: subtle inner shadow */
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 20px 40px -15px rgba(0,0,0,0.05);
+      border: 1px solid var(--zinc-200);
+      /* Organic rounded corners */
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 48px;
+    }
+    
+    @media only screen and (max-width: 640px) {
+      .email-wrapper { padding: 0; }
+      .email-container { border-radius: 0; border: none; }
+      .section { padding: 32px 24px; }
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 48px 0 48px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      color: var(--zinc-950);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background-color: var(--emerald-soft);
+      color: #065F46; /* Emerald Dark */
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--emerald);
+      border-radius: 50%;
+    }
+
+    /* HERO - ASYMMETRIC */
+    .hero {
+      padding: 40px 48px 24px 48px;
+    }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 0 0 16px 0;
+      color: var(--zinc-950);
+      max-width: 14ch;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--zinc-500);
+      margin: 0;
+      max-width: 400px;
+    }
+
+    .hero-image {
+      width: calc(100% - 96px);
+      margin: 0 48px;
+      height: 380px;
+      background-color: var(--zinc-100);
+      border-radius: 16px;
+      /* Liquid Glass border */
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+      border: 1px solid var(--zinc-200);
+      background-image: url('images/hero_exterior_1777420937124.png');
+      background-size: cover;
+      background-position: center;
+    }
+
+    @media only screen and (max-width: 640px) {
+      .header { padding: 32px 24px 0 24px; }
+      .hero { padding: 32px 24px 24px 24px; }
+      .hero h1 { font-size: 42px; }
+      .hero-image { width: calc(100% - 48px); margin: 0 24px; height: 280px; }
+    }
+
+    /* DATA METRICS (ANTI-CARD / BREATHE) */
+    .metrics {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+    }
+    .metrics td {
+      width: 33.33%;
+      padding: 32px 48px;
+      border-top: 1px solid var(--zinc-200);
+      border-bottom: 1px solid var(--zinc-200);
+      vertical-align: top;
+    }
+    .metrics td:not(:last-child) {
+      border-right: 1px solid var(--zinc-200);
+    }
+    @media only screen and (max-width: 640px) {
+      .metrics { display: block; }
+      .metrics tr { display: flex; flex-wrap: wrap; }
+      .metrics td { display: block; width: 100%; border-right: none !important; border-bottom: none; padding: 24px; }
+      .metrics td:not(:first-child) { border-top: 1px solid var(--zinc-200); }
+      .metrics tr:last-child { border-bottom: 1px solid var(--zinc-200); }
+    }
+    .metric-value {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--zinc-950);
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* EDITORIAL COPY */
+    .editorial {
+      padding: 48px;
+    }
+    .editorial p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--zinc-500);
+      margin: 0 0 32px 0;
+      max-width: 65ch;
+    }
+    .editorial h2 {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--zinc-950);
+      margin: 0 0 16px 0;
+    }
+    .editorial ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .editorial li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 16px;
+      color: var(--zinc-500);
+      margin-bottom: 12px;
+    }
+    .editorial li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--zinc-950);
+    }
+
+    /* ACTION */
+    .action {
+      padding: 0 48px 48px 48px;
+    }
+    .cta {
+      display: inline-block;
+      background-color: var(--zinc-950);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 18px 32px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+      /* Tactile fallback */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* BENTO GALLERY */
+    .gallery {
+      display: flex;
+      padding: 0 48px 48px 48px;
+      gap: 16px;
+    }
+    .gallery-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .g-img {
+      width: 100%;
+      background-color: var(--zinc-100);
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+    }
+    .g-tall { height: 240px; }
+    .g-short { height: 160px; }
+
+    @media only screen and (max-width: 640px) {
+      .editorial, .action, .gallery { padding-left: 24px; padding-right: 24px; }
+      .gallery { flex-direction: column; }
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: var(--zinc-50);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-top: 1px solid var(--zinc-200);
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--zinc-200);
+      background-image: url('images/agent_headshot_1777421001726.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .agent-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--zinc-950);
+      margin: 0 0 2px 0;
+    }
+    .agent-contact {
+      font-size: 14px;
+      color: var(--zinc-500);
+      margin: 0;
+    }
+
+    @media only screen and (max-width: 640px) {
+      .footer { padding: 32px 24px; }
+    }
+
+    /* LEGAL FOOTER */
+    .legal-footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 11px;
+      color: var(--zinc-500);
+      line-height: 1.5;
+    }
+    .legal-footer p { margin: 0 0 12px 0; }
+    .legal-footer a { color: var(--zinc-500); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="email-wrapper">
+    <div class="email-container">
+      
+      <!-- HEADER -->
+      <div class="header">
+        <div class="brand">Lumina.</div>
+        <div class="badge">
+          <div class="badge-dot"></div>
+          Off-Market
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero">
+        <h1>Highland<br>Estate.</h1>
+        <p>1422 Crestview Lane, Studio City</p>
+      </div>
+
+      <div class="hero-image"></div>
+
+      <!-- METRICS (No Cards, Divide-Y style) -->
+      <table class="metrics" role="presentation">
+        <tr>
+          <td>
+            <span class="metric-value">$4,285,900</span>
+            <span class="metric-label">List Price</span>
+          </td>
+          <td>
+            <span class="metric-value">4.5</span>
+            <span class="metric-label">Bathrooms</span>
+          </td>
+          <td>
+            <span class="metric-value">4,120</span>
+            <span class="metric-label">Interior SqFt</span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- EDITORIAL COPY -->
+      <div class="editorial">
+        <p>An architectural triumph secluded above the city. This residence merges brutalist concrete elements with warm organic woods, offering absolute privacy and panoramic canyon views.</p>
+        
+        <h2>Acquisition Notes</h2>
+        <ul>
+          <li>Constructed entirely with poured-in-place concrete and imported cedar.</li>
+          <li>A 40-foot cantilevered infinity pool integrated directly into the hillside.</li>
+          <li>Full acoustic isolation engineering for absolute silence.</li>
+        </ul>
+      </div>
+
+      <!-- ACTION -->
+      <div class="action">
+        <a href="#" class="cta">Request Dossier & Floorplans</a>
+      </div>
+
+      <!-- ASYMMETRIC BENTO GALLERY -->
+      <div class="gallery">
+        <div class="gallery-col">
+          <div class="g-img g-tall" style="background-image: url('images/gallery_kitchen_1777420953468.png');"></div>
+          <div class="g-img g-short" style="background-image: url('images/gallery_living_1777420971252.png');"></div>
+        </div>
+        <div class="gallery-col">
+          <div class="g-img g-short" style="background-image: url('images/gallery_yard_1777420987224.png');"></div>
+          <div class="g-img g-tall" style="background-image: url('images/hero_exterior_1777420937124.png');"></div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="avatar"></div>
+        <div>
+          <p class="agent-name">Isabella Vance</p>
+          <p class="agent-contact">Partner • +1 (424) 893-1029</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LEGAL FOOTER -->
+    <div class="legal-footer">
+      <p>This email was sent to you because you are subscribed to the Lumina Private Listing Network.<br>
+      Lumina Real Estate • 1000 Luxury Way, Suite 400, Beverly Hills, CA 90210</p>
+      <p><a href="{{unsubscribe_url}}">Update Preferences</a> • <a href="{{unsubscribe_url}}">Unsubscribe</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

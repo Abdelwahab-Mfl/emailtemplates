@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Construction - Taste V4 Dark Editorial</title>
+  <style>
+    :root {
+      --zinc-50: #FAFAFA;
+      --zinc-400: #A1A1AA;
+      --zinc-500: #71717A;
+      --zinc-800: #27272A;
+      --zinc-900: #18181B;
+      --zinc-950: #09090B;
+      --accent: #E1CEC7; 
+      
+      --font-serif: 'Playfair Display', 'Instrument Serif', 'Times New Roman', Times, serif;
+      --font-sans: 'Geist', 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    body {
+      margin: 0; padding: 0; background-color: var(--zinc-950);
+      font-family: var(--font-sans); color: var(--zinc-50);
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+    }
+
+    .email-wrapper { width: 100%; background-color: var(--zinc-950); padding: 0; }
+    .email-container {
+      max-width: 600px; margin: 0 auto; background-color: var(--zinc-950);
+      border-left: 1px solid var(--zinc-900); border-right: 1px solid var(--zinc-900);
+    }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 32px; border-bottom: 1px solid var(--zinc-900);
+    }
+    .brand { font-family: var(--font-serif); font-style: italic; font-size: 24px; color: var(--zinc-50); }
+    .issue-num { font-family: var(--font-mono); font-size: 11px; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .headline-section { padding: 48px 32px; text-align: center; border-bottom: 1px solid var(--zinc-900); }
+    .headline-tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 24px; display: block; }
+    .headline-section h1 { font-family: var(--font-serif); font-size: 52px; font-weight: 400; line-height: 1.1; margin: 0 0 16px 0; color: var(--zinc-50); }
+    .headline-section p { font-size: 16px; color: var(--zinc-400); margin: 0; }
+
+    /* EDITORIAL VERTICAL STACK */
+    .film-stack-img {
+      width: 100%; height: 400px; background-color: var(--zinc-900);
+      background-size: cover; background-position: center; display: block;
+      border-bottom: 1px solid var(--zinc-900);
+    }
+
+    .blueprint-metrics { width: 100%; border-collapse: collapse; }
+    .blueprint-metrics td {
+      width: 33.33%; padding: 32px 16px; border-bottom: 1px solid var(--zinc-900);
+      border-right: 1px solid var(--zinc-900); text-align: center; vertical-align: top;
+    }
+    .blueprint-metrics td:last-child { border-right: none; }
+    .metric-value { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--zinc-50); margin-bottom: 8px; line-height: 1.4; }
+    .metric-label { display: block; font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .editorial-copy { padding: 48px 32px; border-bottom: 1px solid var(--zinc-900); }
+    .editorial-copy h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--zinc-50); margin: 0 0 24px 0; text-align: center; }
+    .editorial-copy ul { margin: 0 0 32px 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 13px; color: var(--zinc-400); }
+    .editorial-copy li { margin-bottom: 12px; padding-left: 16px; position: relative; }
+    .editorial-copy li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+    
+    .cta-container { text-align: center; }
+    .cta-btn {
+      display: inline-block; background-color: var(--zinc-50); color: var(--zinc-950);
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 16px 40px; text-decoration: none; border: 1px solid var(--zinc-50); transition: 0.2s;
+    }
+    .cta-btn:hover { background-color: transparent; color: var(--zinc-50); }
+
+    .footer { padding: 48px 32px; text-align: center; }
+    .agent-avatar {
+      width: 64px; height: 64px; background-image: url('images/agent_headshot_1777421001726.png');
+      background-size: cover; background-position: center; margin: 0 auto 24px auto; filter: grayscale(100%);
+    }
+    .agent-name { font-family: var(--font-serif); font-size: 20px; color: var(--zinc-50); margin: 0 0 4px 0; }
+    .agent-title { font-family: var(--font-mono); font-size: 10px; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; margin: 0; }
+
+    .legal-footer { text-align: center; padding: 48px 32px; font-family: var(--font-mono); font-size: 10px; color: var(--zinc-500); line-height: 1.6; text-transform: uppercase; letter-spacing: 0.05em; }
+    .legal-footer p { margin: 0 0 12px 0; }
+    .legal-footer a { color: var(--zinc-500); text-decoration: underline; }
+
+    @media only screen and (max-width: 600px) {
+      .email-container { border-left: none; border-right: none; }
+      .headline-section h1 { font-size: 40px; }
+      .blueprint-metrics td { display: block; width: 100%; border-right: none !important; border-bottom: 1px solid var(--zinc-900); padding: 24px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-wrapper">
+    <div class="email-container">
+      <div class="header">
+        <div class="brand">Lumina.</div>
+        <div class="issue-num">Vol. 06 — Development</div>
+      </div>
+      
+      <div class="headline-section">
+        <span class="headline-tag">First Access Phase</span>
+        <h1>AURA Tower.</h1>
+        <p>Save up to $130,000 before public release.</p>
+      </div>
+
+      <div class="film-stack-img" style="background-image: url('images/precon_tower_exterior_1777484161861.png');"></div>
+
+      <table class="blueprint-metrics" role="presentation">
+        <tr>
+          <td>
+            <span class="metric-value">15%</span>
+            <span class="metric-label">Deposit Structure</span>
+          </td>
+          <td>
+            <span class="metric-value">2028</span>
+            <span class="metric-label">Occupancy</span>
+          </td>
+          <td>
+            <span class="metric-value">$600s</span>
+            <span class="metric-label">Starting From</span>
+          </td>
+        </tr>
+      </table>
+
+      <div class="film-stack-img" style="background-image: url('images/precon_pool_amenity_1777484188987.png'); height: 320px;"></div>
+      <div class="film-stack-img" style="background-image: url('images/precon_lobby_1777484176034.png'); height: 320px;"></div>
+      <div class="film-stack-img" style="background-image: url('images/precon_suite_interior_1777484225208.png'); height: 320px;"></div>
+
+      <div class="editorial-copy">
+        <h2>Developer Incentives</h2>
+        <ul>
+          <li>Free assignment clause ($5,000 value).</li>
+          <li>Capped development charges and levies.</li>
+          <li>Right to lease during interim occupancy.</li>
+        </ul>
+        <div class="cta-container">
+          <a href="#" class="cta-btn">Access Floorplans</a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="agent-avatar"></div>
+        <p class="agent-name">Sarah Jenkins</p>
+        <p class="agent-title">Managing Director</p>
+      </div>
+    </div>
+    
+    <div class="legal-footer">
+      <p>This email was sent to you because you are subscribed to the Lumina Private Listing Network.<br>
+      Lumina Real Estate • 1000 Luxury Way, Suite 400, Beverly Hills, CA 90210</p>
+      <p><a href="{{unsubscribe_url}}">Update Preferences</a> • <a href="{{unsubscribe_url}}">Unsubscribe</a></p>
+    </div>
+  </div>
+</body>
+</html>
